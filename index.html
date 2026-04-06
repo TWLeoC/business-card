@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEO CHOU — Backend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --accent: #00c9a7;
+      --accent2: #4f8ef7;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --radius: 20px;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      padding: 24px;
+    }
+
+    /* subtle animated gradient bg */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(0,201,167,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 40% at 80% 100%, rgba(79,142,247,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px 28px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+      overflow: hidden;
+    }
+
+    /* top glow line */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+      border-radius: 0 0 4px 4px;
+    }
+
+    /* decorative dots */
+    .card::after {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,201,167,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(0,201,167,0.2);
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .name-block { flex: 1; }
+
+    .name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .title-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      padding: 4px 10px;
+      background: rgba(0,201,167,0.1);
+      border: 1px solid rgba(0,201,167,0.3);
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+    }
+
+    .title-tag .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 18px 0;
+    }
+
+    /* ── Intro ── */
+    .intro {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .intro strong { color: var(--text); font-weight: 500; }
+
+    /* ── Tech Stack ── */
+    .stack-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      padding: 3px 9px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .tag:hover {
+      background: rgba(0,201,167,0.08);
+      border-color: rgba(0,201,167,0.4);
+      color: var(--accent);
+    }
+
+    /* ── Links ── */
+    .links { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    .link-row:hover {
+      background: rgba(0,201,167,0.06);
+      border-color: rgba(0,201,167,0.35);
+      transform: translateX(2px);
+    }
+
+    .link-icon {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .link-icon svg { width: 16px; height: 16px; }
+
+    .icon-email  { background: rgba(79,142,247,0.15); color: var(--accent2); }
+    .icon-github { background: rgba(255,255,255,0.08); color: #e6edf3; }
+    .icon-linkedin { background: rgba(10,102,194,0.2); color: #4f8ef7; }
+
+    .link-text { flex: 1; }
+    .link-label { font-size: 10.5px; color: var(--muted); margin-bottom: 1px; }
+    .link-value { font-size: 12.5px; color: var(--text); font-weight: 500; }
+
+    /* ── QR Code ── */
+    .qr-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    #qrcode {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      padding: 4px;
+    }
+
+    #qrcode img, #qrcode canvas { border-radius: 4px; }
+
+    .qr-meta { flex: 1; }
+    .qr-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .qr-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 10.5px;
+      color: rgba(139,148,158,0.5);
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="header">
+      <div class="name-block">
+        <div class="name">Leo Chou</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;font-family:'Space Grotesk',sans-serif;letter-spacing:0.5px;">@TWLeoC</div>
+        <div class="title-tag">
+          <span class="dot"></span>
+          Backend Software Developer
+        </div>
+      </div>
+      <div class="avatar">
+        <img src="twleoc.jpeg" alt="Leo Chou" onerror="this.style.display='none';this.parentNode.innerText='LC'" />
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="intro">
+      擅長 <strong>Node.js / Express.js</strong> 後端開發，具備 <strong>PostgreSQL</strong> 資料庫設計、<strong>RESTful API</strong> 設計與 <strong>AWS</strong> 雲端部署實務經驗。有完整全端 Side Project 作品（餐飲電商含金流串接），積極尋求後端初階工程師機會。
+    </p>
+
+    <div class="stack-label">Tech Stack</div>
+    <div class="tags">
+      <span class="tag">Node.js</span>
+      <span class="tag">Express.js</span>
+      <span class="tag">PostgreSQL</span>
+      <span class="tag">RESTful API</span>
+      <span class="tag">Zeabur</span>
+      <span class="tag">React.js</span>
+      <span class="tag">AWS</span>
+      <span class="tag">Terraform</span>
+    </div>
+
+    <div class="links">
+      <a class="link-row" href="https://south3group.github.io/south3coffee/" target="_blank" rel="noopener">
+        <div class="link-icon" style="background:rgba(0,201,167,0.12);color:var(--accent);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <div class="link-label">Side Project</div>
+          <div class="link-value">South3 Coffee — 餐飲電商網站</div>
+        </div>
+      </a>
+
+      <a class="link-row" href="https://github.com/TWLeoC" target="_blank" rel="noopener">
+        <div class="link-icon icon-github">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.341-3.369-1.341-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.087.636-1.337-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.026A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.337 1.909-1.295 2.747-1.026 2.747-1.026.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <div class="link-label">GitHub</div>
+          <div class="link-value">github.com/TWLeoC</div>
+        </div>
+      </a>
+
+      <a class="link-row" href="https://www.linkedin.com/in/chien-hua-chou-632603a2" target="_blank" rel="noopener">
+        <div class="link-icon icon-linkedin">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <div class="link-label">LinkedIn</div>
+          <div class="link-value">chien-hua-chou</div>
+        </div>
+      </a>
+
+      <a class="link-row" href="mailto:leotimjack@gmail.com">
+        <div class="link-icon icon-email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <polyline points="2,4 12,13 22,4"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <div class="link-label">Email</div>
+          <div class="link-value">leotimjack@gmail.com</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="qr-section">
+      <div id="qrcode"></div>
+      <div class="qr-meta">
+        <div class="qr-title">掃描加入聯絡</div>
+        <div class="qr-desc">掃描 QR Code 前往 LinkedIn 個人頁面，或直接點擊上方連結。</div>
+      </div>
+    </div>
+
+    <div class="footer">Leo Chou · Backend Developer · 2026</div>
+  </div>
+
+  <script>
+    new QRCode(document.getElementById("qrcode"), {
+      text: "https://www.linkedin.com/in/chien-hua-chou-632603a2",
+      width: 64,
+      height: 64,
+      colorDark: "#0d1117",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  </script>
+</body>
+</html>
